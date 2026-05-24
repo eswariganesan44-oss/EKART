@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar       from './components/Navbar';
 import Home         from './pages/Home';
 import Products     from './pages/Products';
@@ -18,11 +18,14 @@ import ProtectedRoute       from './components/ProtectedRoute';
 import ErrorBoundary        from './components/ErrorBoundary';
 
 function App() {
+  const location = useLocation();
+  const isAdminPath = location.pathname.startsWith('/admin');
+
   return (
     <div className="flex flex-col min-h-screen bg-slate-50 text-slate-900">
       <CartProvider>
         <WishlistProvider>
-          <Navbar />
+          {!isAdminPath && <Navbar />}
 
           <main className="flex-1">
             <ErrorBoundary>
@@ -43,9 +46,11 @@ function App() {
             </ErrorBoundary>
           </main>
 
-          <footer className="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-            © 2026 EKart. All rights reserved.
-          </footer>
+          {!isAdminPath && (
+            <footer className="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+              © 2026 EKart. All rights reserved.
+            </footer>
+          )}
         </WishlistProvider>
       </CartProvider>
     </div>
