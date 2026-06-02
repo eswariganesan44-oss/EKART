@@ -57,42 +57,46 @@ export default function Navbar() {
         </Link>
 
         {/* ── Search — NOW CONNECTED ─────────────────────────────────── */}
-        <div className="flex-1 max-w-md hidden md:block">
-          <div className="relative">
-            <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-              width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={handleSearchChange}
-              onKeyDown={handleSearchSubmit}
-              placeholder="Search products…"
-              className="w-full pl-9 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-md text-sm
-                         outline-none focus:border-blue-500 focus:bg-white transition-colors"
-              aria-label="Search products"
-            />
-            {searchTerm && (
-              <button
-                onClick={() => { setSearchTerm(''); navigate('/products?page=1'); }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                aria-label="Clear search"
+        {!isAdmin && (
+          <div className="flex-1 max-w-md hidden md:block">
+            <div className="relative">
+              <svg
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
               >
-                ✕
-              </button>
-            )}
+                <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={handleSearchChange}
+                onKeyDown={handleSearchSubmit}
+                placeholder="Search products…"
+                className="w-full pl-9 pr-4 py-2 bg-slate-100 border border-slate-200 rounded-md text-sm
+                           outline-none focus:border-blue-500 focus:bg-white transition-colors"
+                aria-label="Search products"
+              />
+              {searchTerm && (
+                <button
+                  onClick={() => { setSearchTerm(''); navigate('/products?page=1'); }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  aria-label="Clear search"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Nav Links */}
         <div className="flex items-center gap-6 shrink-0">
-          <Link to="/products" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
-            Shop
-          </Link>
+          {!isAdmin && (
+            <Link to="/products" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
+              Shop
+            </Link>
+          )}
 
           {user ? (
             <>
@@ -101,22 +105,26 @@ export default function Navbar() {
                   Admin
                 </Link>
               )}
-              <Link to="/orders" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
-                Orders
-              </Link>
-              <Link to="/wishlist" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
-                Wishlist
-              </Link>
+              {!isAdmin && (
+                <>
+                  <Link to="/orders" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
+                    Orders
+                  </Link>
+                  <Link to="/wishlist" className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
+                    Wishlist
+                  </Link>
 
-              {/* Cart with badge */}
-              <Link to="/cart" className="relative flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
-                Cart
-                {cartCount > 0 && (
-                  <span className="absolute -top-2 -right-3 bg-blue-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full leading-none">
-                    {cartCount}
-                  </span>
-                )}
-              </Link>
+                  {/* Cart with badge */}
+                  <Link to="/cart" className="relative flex items-center gap-1 text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors">
+                    Cart
+                    {cartCount > 0 && (
+                      <span className="absolute -top-2 -right-3 bg-blue-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full leading-none">
+                        {cartCount}
+                      </span>
+                    )}
+                  </Link>
+                </>
+              )}
 
               {/* User profile */}
               <div className="flex items-center gap-3 pl-4 border-l border-slate-200">

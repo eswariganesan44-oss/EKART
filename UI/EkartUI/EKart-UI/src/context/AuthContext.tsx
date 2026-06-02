@@ -7,7 +7,7 @@ import { loginUser, registerUser, getCurrentUser } from "../services/authService
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (data: LoginDto) => Promise<void>;
+  login: (data: LoginDto) => Promise<User>;
   register: (data: RegisterDto) => Promise<void>;
   logout: () => void;
   isAdmin: boolean;
@@ -47,6 +47,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem("token", response.token);
     const userData = await getCurrentUser();
     setUser(userData);
+    return userData;
   };
 
   const register = async (data: RegisterDto) => {

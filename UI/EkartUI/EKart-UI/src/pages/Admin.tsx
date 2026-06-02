@@ -18,13 +18,13 @@ const inputCls =
 
 /* ── Sidebar nav items ─────────────────────────────────────────────── */
 const NAV = [
-  { id: "dashboard"  as AdminTab, label: "Dashboard",  icon: "⊞" },
-  { id: "products"   as AdminTab, label: "Products",   icon: "🧊" },
-  { id: "categories" as AdminTab, label: "Categories", icon: "🏷" },
-  { id: "orders"     as AdminTab, label: "Orders",     icon: "🛒" },
-  { id: "users"      as AdminTab, label: "Users",      icon: "👥" },
-  { id: "analytics"  as AdminTab, label: "Analytics",  icon: "📊" },
-  { id: "settings"   as AdminTab, label: "Settings",   icon: "⚙" },
+  { id: "dashboard"  as AdminTab, label: "Dashboard",           icon: "⊞" },
+  { id: "products"   as AdminTab, label: "Product Management",  icon: "🧊" },
+  { id: "categories" as AdminTab, label: "Category Management", icon: "🏷" },
+  { id: "orders"     as AdminTab, label: "Order Management",    icon: "📋" },
+  { id: "users"      as AdminTab, label: "User Management",     icon: "👥" },
+  { id: "analytics"  as AdminTab, label: "Analytics",           icon: "📊" },
+  { id: "settings"   as AdminTab, label: "Settings",            icon: "⚙" },
 ];
 
 /* ── Enterprise Settings Types ─────────────────────────────────────────── */

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Product } from '../types/product';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { useAuth } from '../context/AuthContext';
 import { resolveImageUrl } from '../utils/imageUrl';
 
 interface ProductCardProps {
@@ -13,6 +14,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const navigate  = useNavigate();
   const { addToCart, cartItems } = useCart();
   const { addToWishlist, removeFromWishlist, isInWishlist } = useWishlist();
+  const { isAdmin } = useAuth();
 
   const inCart     = cartItems.some(item => item.productId === product.id);
   const inWishlist = isInWishlist(product.id);
@@ -45,16 +47,18 @@ export default function ProductCard({ product }: ProductCardProps) {
           onError={(e) => { e.currentTarget.src = '/placeholder.png'; }}
         />
         {/* Wishlist button */}
-        <button
-          className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center
-                     bg-white/90 backdrop-blur-sm rounded-full shadow-md text-base
-                     hover:scale-110 transition-transform duration-200 z-10"
-          onClick={handleWishlist}
-          aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
-          title={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
-        >
-          {inWishlist ? '❤️' : '🤍'}
-        </button>
+        {!isAdmin && (
+          <button
+            className="absolute top-2 right-2 w-8 h-8 flex items-center justify-center
+                       bg-white/90 backdrop-blur-sm rounded-full shadow-md text-base
+                       hover:scale-110 transition-transform duration-200 z-10"
+            onClick={handleWishlist}
+            aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+            title={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
+            {inWishlist ? '❤️' : '🤍'}
+          </button>
+        )}
       </div>
 
       {/* Info */}
@@ -70,17 +74,19 @@ export default function ProductCard({ product }: ProductCardProps) {
           ₹{product.price.toLocaleString('en-IN')}
         </p>
 
-        <button
-          className={`mt-auto w-full py-2 text-sm font-semibold rounded-md transition-colors duration-150
-            ${inCart
-              ? 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'
-              : 'bg-blue-600 text-white hover:bg-blue-700'
-            }`}
-          onClick={handleCart}
-          aria-label={inCart ? `Go to cart for ${product.name}` : `Add ${product.name} to cart`}
-        >
-          {inCart ? '✓ Go to Cart' : 'Add to Cart'}
-        </button>
+        {!isAdmin && (
+          <button
+            className={`mt-auto w-full py-2 text-sm font-semibold rounded-md transition-colors duration-150
+              ${inCart
+                ? 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-50'
+                : 'bg-blue-600 text-white hover:bg-blue-700'
+              }`}
+            onClick={handleCart}
+            aria-label={inCart ? `Go to cart for ${product.name}` : `Add ${product.name} to cart`}
+          >
+            {inCart ? '✓ Go to Cart' : 'Add to Cart'}
+          </button>
+        )}
       </div>
     </div>
   );

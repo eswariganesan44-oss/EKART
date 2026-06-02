@@ -3,12 +3,14 @@ import { useParams, useNavigate } from "react-router-dom";
 import { fetchProductById } from "../services/productService";
 import type { Product } from "../types/product";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { resolveImageUrl } from "../utils/imageUrl";
 
 export default function ProductDetails() {
   const { id }       = useParams<{ id: string }>();
   const navigate     = useNavigate();
   const { addToCart, cartItems } = useCart();
+  const { isAdmin }  = useAuth();
 
   const [product,  setProduct]  = useState<Product | null>(null);
   const [loading,  setLoading]  = useState(true);
@@ -151,7 +153,7 @@ export default function ProductDetails() {
           )}
 
           {/* Actions */}
-          {!outOfStock && (
+          {!outOfStock && !isAdmin && (
             <div className="flex items-center gap-4">
               {/* Quantity — BUG-09 FIX: capped at maxQty */}
               <div className="flex items-center border border-slate-200 rounded-md overflow-hidden">

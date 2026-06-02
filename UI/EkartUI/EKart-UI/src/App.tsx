@@ -33,14 +33,14 @@ function App() {
                 <Route path="/"             element={<Home />} />
                 <Route path="/login"        element={<Login />} />
                 <Route path="/register"     element={<Register />} />
-                <Route path="/products"     element={<Products />} />
-                <Route path="/products/:id" element={<ProductDetails />} />
-                <Route path="/cart"         element={<Cart />} />
-                <Route path="/wishlist"     element={<Wishlist />} />
+                <Route path="/products"     element={<ProtectedRoute customerOnly={true} requireAuth={false}><Products /></ProtectedRoute>} />
+                <Route path="/products/:id" element={<ProtectedRoute customerOnly={true} requireAuth={false}><ProductDetails /></ProtectedRoute>} />
+                <Route path="/cart"         element={<ProtectedRoute customerOnly={true} requireAuth={false}><Cart /></ProtectedRoute>} />
+                <Route path="/wishlist"     element={<ProtectedRoute customerOnly={true} requireAuth={false}><Wishlist /></ProtectedRoute>} />
 
-                <Route path="/checkout"      element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-                <Route path="/order-success" element={<ProtectedRoute><OrderSuccess /></ProtectedRoute>} />
-                <Route path="/orders"        element={<ProtectedRoute><Orders /></ProtectedRoute>} />
+                <Route path="/checkout"      element={<ProtectedRoute customerOnly={true}><Checkout /></ProtectedRoute>} />
+                <Route path="/order-success" element={<ProtectedRoute customerOnly={true}><OrderSuccess /></ProtectedRoute>} />
+                <Route path="/orders"        element={<ProtectedRoute customerOnly={true}><Orders /></ProtectedRoute>} />
                 <Route path="/admin"         element={<ProtectedRoute adminOnly={true}><Admin /></ProtectedRoute>} />
               </Routes>
             </ErrorBoundary>
