@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Ekart.API/">
+    <Project Path="Ekart.API/EKart.API.csproj" />
+  </Folder>
+  <Project Path="EKart.Application/EKart.Application.csproj" />
+  <Project Path="EKart.Domain/EKart.Domain.csproj" />
+  <Project Path="EKart.Infrastructure/EKart.Infrastructure.csproj" />
+</Solution>
